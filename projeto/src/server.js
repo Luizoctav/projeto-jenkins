@@ -16,8 +16,6 @@ function createServer() {
       return;
     }
 
-    inserindo código errado para testar.
-
     if (url.pathname === '/api/conflito') {
       const a = {
         dia: Number(url.searchParams.get('diaA') || 1),
