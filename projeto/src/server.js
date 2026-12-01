@@ -48,6 +48,7 @@ function createServer() {
 <body>
   <h1>Gestão de Horários — Produção</h1>
   <p>Versão publicada: <span class="badge">v${APP_VERSION} (build #${APP_BUILD})</span></p>
+  <h1>Alteração local para deploy no Jenkins</h1>
   <div class="card">
     <p>Aplicação em execução com sucesso após aprovação nos testes do Jenkins.</p>
     <p>Health check: <a href="/health"><code>/health</code></a></p>
