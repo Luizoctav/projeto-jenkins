@@ -9,9 +9,6 @@ test('horários sobrepostos conflitam', () => {
   assert.equal(conflito({ dia: 1, inicio: 8, fim: 10 }, { dia: 1, inicio: 9, fim: 11 }), true);
 });
 
-inclusão de código aleatório no meio do projeto.
-
-
 test('horários separados não conflitam', () => {
   assert.equal(conflito({ dia: 1, inicio: 8, fim: 10 }, { dia: 1, inicio: 11, fim: 12 }), false);
 });

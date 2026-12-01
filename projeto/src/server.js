@@ -50,6 +50,8 @@ function createServer() {
   <p>Versão publicada: <span class="badge">v${APP_VERSION} (build #${APP_BUILD})</span></p>
   <div class="card">
     <p>Aplicação em execução com sucesso após aprovação nos testes do Jenkins.</p>
+    <H1>Alteração realizada em produção pelo Jenkins</H1>
+  
     <p>Health check: <a href="/health"><code>/health</code></a></p>
     <p>Teste de conflito: <a href="/api/conflito?diaA=1&inicioA=8&fimA=10&diaB=1&inicioB=9&fimB=11"><code>/api/conflito</code></a></p>
   </div>
