@@ -1,0 +1,16 @@
+services:
+  jenkins:
+    build: ./jenkins
+    ports:
+      - '127.0.0.1:19090:8080'
+    environment:
+      JAVA_OPTS: '-Djenkins.install.runSetupWizard=false'
+      CASC_JENKINS_CONFIG: /opt/jenkins/jenkins.yaml
+      JENKINS_ADMIN_ID: admin
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?Defina a senha no .env}
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - ./projeto:/opt/projeto:ro
+    restart: unless-stopped
+volumes:
+  jenkins_home:

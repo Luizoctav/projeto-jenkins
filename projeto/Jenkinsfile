@@ -1,0 +1,17 @@
+pipeline {
+  agent any
+  stages {
+    stage('Preparar') {
+      steps {
+        deleteDir()
+        sh 'cp -R /opt/projeto/. . && node --version'
+      }
+    }
+    stage('Testes') {
+      steps {
+        sh 'node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=resultados.xml tests/*.test.js'
+      }
+      post { always { junit 'resultados.xml' } }
+    }
+  }
+}
