@@ -1,16 +1,29 @@
+# Ambiente didático local: o socket do Docker permite que o Jenkins crie
+# e substitua o container da aplicação. Não use essa montagem em produção.
 services:
   jenkins:
     build: ./jenkins
+    container_name: lab-jenkins
     ports:
-      - '127.0.0.1:19090:8080'
+      - '127.0.0.1:${JENKINS_PORT:-19090}:8080'
+    group_add:
+      - '${DOCKER_GID:-0}'
     environment:
       JAVA_OPTS: '-Djenkins.install.runSetupWizard=false'
       CASC_JENKINS_CONFIG: /opt/jenkins/jenkins.yaml
       JENKINS_ADMIN_ID: admin
       JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?Defina a senha no .env}
+      APP_PORT: ${APP_PORT:-19091}
     volumes:
       - jenkins_home:/var/jenkins_home
-      - ./projeto:/opt/projeto:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - lab_net
     restart: unless-stopped
+
 volumes:
   jenkins_home:
+
+networks:
+  lab_net:
+    name: gestao-horarios-net
