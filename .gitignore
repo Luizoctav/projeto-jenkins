@@ -1,3 +1,6 @@
 .env
 **/.env
 projeto/resultados.xml
+**/node_modules/
+projeto/coverage/
+projeto/coverage-low/

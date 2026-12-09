@@ -27,7 +27,21 @@ pipeline {
       }
     }
 
-    stage('2. Build da Imagem') {
+    stage('2. Cobertura de Codigo') {
+      steps {
+        dir('projeto') {
+          sh 'npm ci --include=dev --ignore-scripts'
+          sh 'npm run coverage'
+        }
+      }
+      post {
+        always {
+          archiveArtifacts artifacts: 'projeto/coverage/**', allowEmptyArchive: true
+        }
+      }
+    }
+
+    stage('3. Build da Imagem') {
       steps {
         dir('projeto') {
           sh """
@@ -40,7 +54,7 @@ pipeline {
       }
     }
 
-    stage('3. Deploy em Produção') {
+    stage('4. Deploy em Produção') {
       steps {
         sh """
           set -e

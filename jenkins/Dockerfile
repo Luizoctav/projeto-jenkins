@@ -4,6 +4,9 @@ FROM jenkins/jenkins:lts-jdk21
 
 USER root
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+    && ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 COPY --from=docker_cli /usr/local/bin/docker /usr/local/bin/docker
 USER jenkins
 
